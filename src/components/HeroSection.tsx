@@ -38,19 +38,25 @@ export const HeroSection: React.FC = () => {
       <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         {/* Top Brand & Event Lockup */}
         <div className="mx-auto max-w-3xl text-center">
-          {/* Top Red Urgency Banner */}
+          {/* Top Red Urgency Banner — Immediately Visible Above the Fold */}
           <div className="mb-4">
             <a
               href={APPLICATION_FORM_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-sm border border-[#991B1B] bg-[#DC2626] px-4 py-1.5 text-[11px] font-bold tracking-[0.2em] text-white uppercase shadow-[0_8px_22px_-6px_rgba(220,38,38,0.55)] touch-manipulation transition-colors hover:bg-[#B91C1C] sm:text-xs"
+              className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-md border border-[#991B1B] bg-[#DC2626] px-4 py-2 text-[11px] font-bold tracking-[0.16em] text-white uppercase shadow-[0_10px_24px_-6px_rgba(220,38,38,0.58)] touch-manipulation transition-colors hover:bg-[#B91C1C] sm:px-5 sm:text-xs"
             >
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-white animate-pulse"
-              />
-              <span>Limited Seats Only</span>
+              <span className="inline-flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 shrink-0 rounded-full bg-white animate-pulse"
+                />
+                <span>Applications Closing Soon</span>
+              </span>
+              <span aria-hidden="true" className="hidden text-white/65 sm:inline">
+                ·
+              </span>
+              <span className="text-[#FEF2EB]">Limited Seats Only</span>
             </a>
           </div>
 
@@ -190,9 +196,18 @@ export const HeroSection: React.FC = () => {
               <ArrowRight className="cta-arrow-glide h-4 w-4 shrink-0 text-[#E8C7A5]" aria-hidden="true" />
             </a>
 
-            <p className="mt-4 text-sm font-medium text-[#032453]/85">
-              An intimate, selection-based in-person experience ·{' '}
-              <span className="font-semibold text-[#B91C1C]">Limited seats only</span>
+            <p className="mt-4 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm font-medium text-[#032453]/85">
+              <span className="inline-flex items-center gap-1.5 font-bold text-[#B91C1C]">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-[#DC2626] animate-pulse"
+                />
+                Applications are closing soon
+              </span>
+              <span aria-hidden="true" className="text-[#C79A50]">
+                ·
+              </span>
+              <span>Limited seats only</span>
             </p>
           </div>
         </div>

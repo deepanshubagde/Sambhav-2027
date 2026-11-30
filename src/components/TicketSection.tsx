@@ -96,7 +96,15 @@ export const TicketSection: React.FC = () => {
           </dl>
 
           {/* Primary Application CTA */}
-          <div className="mt-9 flex flex-col items-center">
+          <div className="mt-8 flex flex-col items-center">
+            <div className="mb-4 inline-flex items-center justify-center gap-2 rounded-md border border-[#DC2626]/35 bg-[#DC2626]/10 px-4 py-2 text-center text-xs font-bold tracking-[0.14em] text-[#991B1B] uppercase">
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 shrink-0 rounded-full bg-[#DC2626] animate-pulse"
+              />
+              <span>Applications Are Closing Soon</span>
+            </div>
+
             <a
               href={APPLICATION_FORM_LINK}
               target="_blank"

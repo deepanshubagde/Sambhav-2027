@@ -13,11 +13,12 @@ export const MobileStickyCta: React.FC = () => {
           <p className="font-serif text-lg font-semibold leading-none text-[#032453]">
             {EVENT_DETAILS.entryMode}
           </p>
-          <p className="mt-1 truncate text-[11px] font-medium text-[#252525]/80">
-            {EVENT_DETAILS.shortDate} ·{' '}
-            <span className="font-semibold text-[#B91C1C]">
-              {EVENT_DETAILS.capacityDisplay}
-            </span>
+          <p className="mt-1 flex items-center gap-1.5 truncate text-[11px] font-bold text-[#B91C1C]">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#DC2626] animate-pulse"
+            />
+            <span className="truncate">Applications closing soon</span>
           </p>
         </div>
 
