@@ -36,7 +36,7 @@ const FAQ_ITEMS: FaqItem[] = [
     number: '04',
     question: 'How can I participate in SAMBHAV 2027?',
     answer:
-      'Click on Apply Now, complete the application form and submit your responses. Our team will review your application and personally contact selected applicants.',
+      'Click on Apply Now before applications close permanently on 5 December, complete the application form and submit your responses. Our team will review your application and personally contact selected applicants.',
   },
   {
     id: 'faq-5',
@@ -57,7 +57,7 @@ const FAQ_ITEMS: FaqItem[] = [
     number: '07',
     question: 'Can I bring my friends or family members?',
     answer:
-      'Absolutely! You can encourage your friends and family members to apply as well. Each person must submit a separate application and go through the selection process.',
+      'Absolutely! You can encourage your friends and family members to apply before 5 December as well. Each person must submit a separate application and go through the selection process.',
   },
   {
     id: 'faq-8',
@@ -107,27 +107,27 @@ export const FaqSection: React.FC = () => {
     <section
       id="faq"
       aria-label="Frequently Asked Questions"
-      className="relative overflow-hidden bg-[#FEF2EB] py-20 text-[#252525] sm:py-28"
+      className="relative overflow-hidden border-t border-[#EF4444]/25 bg-[#120509] py-20 text-[#FFF7F2] sm:py-28"
     >
-      {/* Subtle warm sunrise illumination at top */}
+      {/* Subtle crimson-gold glow at top */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(ellipse_75%_60%_at_50%_0%,rgba(232,199,165,0.35),transparent_80%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(ellipse_75%_60%_at_50%_0%,rgba(220,38,38,0.16),transparent_80%)]"
       />
 
       <div className="relative mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="mx-auto max-w-2xl text-center">
-          <div className="mx-auto flex h-10 w-10 items-center justify-center text-[#C79A50]">
+          <div className="mx-auto flex h-10 w-10 items-center justify-center text-[#F59E0B]">
             <DhammachakraMotif className="h-9 w-9" />
           </div>
 
-          <h2 className="mt-4 font-serif text-[clamp(2rem,4vw,3.15rem)] font-semibold leading-[1.15] text-[#032453]">
+          <h2 className="mt-4 font-serif text-[clamp(2rem,4vw,3.15rem)] font-semibold leading-[1.15] text-[#FFF7F2]">
             Frequently Asked Questions
           </h2>
 
-          <p className="mt-3 font-serif text-lg italic text-[#032453]/85 sm:text-xl">
-            Everything you need to know before applying for SAMBHAV 2027.
+          <p className="mt-3 font-serif text-lg italic text-[#FDE68A] sm:text-xl">
+            Everything you need to know before applications close on 5 December.
           </p>
         </div>
 
@@ -143,8 +143,8 @@ export const FaqSection: React.FC = () => {
                 key={item.id}
                 className={`overflow-hidden rounded-xl border transition-colors duration-200 ${
                   isOpen
-                    ? 'border-[#C79A50]/70 bg-[#FDF0F1] shadow-[0_12px_30px_-18px_rgba(3,36,83,0.18)]'
-                    : 'border-[#C79A50]/35 bg-[#FDF0F1]/55 hover:border-[#C79A50]/60 hover:bg-[#FDF0F1]/90'
+                    ? 'border-[#F59E0B]/70 bg-[#250A12] shadow-[0_14px_34px_-18px_rgba(220,38,38,0.45)]'
+                    : 'border-[#EF4444]/30 bg-[#1B070D]/80 hover:border-[#EF4444]/60 hover:bg-[#230911]'
                 }`}
               >
                 <h3>
@@ -154,20 +154,20 @@ export const FaqSection: React.FC = () => {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => toggleItem(item.id)}
-                    className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#032453] sm:px-7 sm:py-5"
+                    className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#FDE68A] sm:px-7 sm:py-5"
                   >
                     <span className="flex items-baseline gap-3.5 pr-2">
-                      <span className="shrink-0 font-sans text-xs font-semibold tracking-[0.14em] text-[#B35906] tabular-nums">
+                      <span className="shrink-0 font-sans text-xs font-bold tracking-[0.14em] text-[#F97316] tabular-nums">
                         {item.number}
                       </span>
-                      <span className="font-serif text-xl font-semibold leading-snug text-[#032453] sm:text-[1.35rem]">
+                      <span className="font-serif text-xl font-semibold leading-snug text-[#FFF7F2] sm:text-[1.35rem]">
                         {item.question}
                       </span>
                     </span>
 
                     <ChevronDown
                       aria-hidden="true"
-                      className={`h-5 w-5 shrink-0 text-[#B35906] transition-transform duration-200 ease-out ${
+                      className={`h-5 w-5 shrink-0 text-[#FDE68A] transition-transform duration-200 ease-out ${
                         isOpen ? 'rotate-180' : 'rotate-0'
                       }`}
                     />
@@ -183,8 +183,8 @@ export const FaqSection: React.FC = () => {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="border-t border-[#C79A50]/25 px-5 pt-4 pb-5 sm:px-7 sm:pb-6">
-                      <p className="pl-7 text-sm leading-relaxed text-[#252525]/85 sm:text-base">
+                    <div className="border-t border-[#EF4444]/25 px-5 pt-4 pb-5 sm:px-7 sm:pb-6">
+                      <p className="pl-7 text-sm leading-relaxed text-[#FDE6D8]/85 sm:text-base">
                         {item.answer}
                       </p>
                     </div>

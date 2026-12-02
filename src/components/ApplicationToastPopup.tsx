@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { APPLICATION_FORM_LINK } from '../config/event';
 
-type CardStyleVariant = 'navy-gold' | 'ivory-gold' | 'saffron-navy' | 'sage-ivory';
+type CardStyleVariant = 'crimson-gold' | 'obsidian-amber' | 'ember-navy' | 'burgundy-gold';
 
 type IconKey =
   | 'sparkles'
@@ -37,33 +37,33 @@ const APPLICANT_NOTIFICATIONS: ApplicantNotification[] = [
   {
     name: 'Abhinav',
     initials: 'AB',
-    action: 'submitted application',
+    action: 'just applied before 5 Dec',
     quote: 'Consider me in.',
-    variant: 'navy-gold',
-    icon: 'sparkles',
+    variant: 'crimson-gold',
+    icon: 'flame',
   },
   {
     name: 'Rajiv',
     initials: 'RJ',
-    action: 'applied for SAMBHAV',
-    quote: "I'm really excited for this event.",
-    variant: 'ivory-gold',
-    icon: 'flame',
+    action: 'submitted application',
+    quote: "Glad I applied before closing!",
+    variant: 'obsidian-amber',
+    icon: 'sparkles',
   },
   {
     name: 'Siddharth',
     initials: 'SD',
-    action: 'submitted application',
+    action: 'just applied for SAMBHAV',
     quote: 'I really wanted to get in.',
-    variant: 'saffron-navy',
+    variant: 'ember-navy',
     icon: 'compass',
   },
   {
     name: 'Priya',
     initials: 'PR',
-    action: 'applied for this event',
-    quote: 'Thank you for bringing this opportunity.',
-    variant: 'sage-ivory',
+    action: 'applied before deadline',
+    quote: 'Thank you for this opportunity.',
+    variant: 'burgundy-gold',
     icon: 'heart',
   },
   {
@@ -71,79 +71,79 @@ const APPLICANT_NOTIFICATIONS: ApplicantNotification[] = [
     initials: 'RO',
     action: 'submitted application',
     quote: 'Ready to transform my 2027.',
-    variant: 'navy-gold',
+    variant: 'crimson-gold',
     icon: 'sun',
   },
   {
     name: 'Bodhi',
     initials: 'BD',
-    action: 'applied for SAMBHAV',
+    action: 'just applied before 5 Dec',
     quote: 'Looking forward to this retreat.',
-    variant: 'ivory-gold',
+    variant: 'obsidian-amber',
     icon: 'award',
   },
   {
     name: 'Ananya',
     initials: 'AN',
     action: 'submitted application',
-    quote: "Can't wait to join SAMBHAV.",
-    variant: 'saffron-navy',
+    quote: "Didn't want to miss the 5th!",
+    variant: 'ember-navy',
     icon: 'star',
   },
   {
     name: 'Vikram',
     initials: 'VK',
     action: 'applied for this event',
-    quote: 'Please consider me inside the event.',
-    variant: 'sage-ivory',
+    quote: 'Please consider me inside.',
+    variant: 'burgundy-gold',
     icon: 'check',
   },
   {
     name: 'Neha',
     initials: 'NH',
-    action: 'submitted application',
-    quote: 'Hoping to get selected for this.',
-    variant: 'navy-gold',
+    action: 'just applied before 5 Dec',
+    quote: 'Hoping to get selected!',
+    variant: 'crimson-gold',
     icon: 'heart',
   },
   {
     name: 'Tathagat',
     initials: 'TG',
-    action: 'applied for SAMBHAV',
+    action: 'submitted application',
     quote: 'Grateful for this event in Nagpur.',
-    variant: 'ivory-gold',
+    variant: 'obsidian-amber',
     icon: 'sun',
   },
   {
     name: 'Aditya',
     initials: 'AD',
-    action: 'submitted application',
+    action: 'applied before deadline',
     quote: 'Ready to break my limits in 2027.',
-    variant: 'saffron-navy',
+    variant: 'ember-navy',
     icon: 'flame',
   },
   {
     name: 'Sneha',
     initials: 'SN',
-    action: 'applied for this event',
+    action: 'just applied for SAMBHAV',
     quote: 'Count me in for this journey.',
-    variant: 'sage-ivory',
+    variant: 'burgundy-gold',
     icon: 'sparkles',
   },
   {
     name: 'Karan',
     initials: 'KR',
     action: 'submitted application',
-    quote: 'Excited to learn in person.',
-    variant: 'navy-gold',
+    quote: 'Applied just in time!',
+    variant: 'crimson-gold',
     icon: 'compass',
   },
   {
     name: 'Pooja',
     initials: 'PJ',
-    action: 'applied for SAMBHAV',
+    action: 'just applied before 5 Dec',
     quote: 'Exactly what I needed for 2027.',
-    variant: 'ivory-gold',
+    variant: 'obsidian-amber',
     icon: 'star',
   },
   {
@@ -151,7 +151,7 @@ const APPLICANT_NOTIFICATIONS: ApplicantNotification[] = [
     initials: 'NK',
     action: 'submitted application',
     quote: 'Applied! Fingers crossed.',
-    variant: 'saffron-navy',
+    variant: 'ember-navy',
     icon: 'check',
   },
 ];
@@ -168,43 +168,44 @@ const VARIANT_CLASSES: Record<
     close: string;
   }
 > = {
-  'navy-gold': {
-    card: 'border-[#C79A50] bg-[#032453] shadow-[0_12px_28px_-8px_rgba(3,36,83,0.7),0_0_16px_-4px_rgba(199,154,80,0.4)]',
+  'crimson-gold': {
+    card: 'border-[#F59E0B] bg-[#3B0A14] shadow-[0_14px_30px_-8px_rgba(220,38,38,0.65),0_0_16px_-4px_rgba(245,158,11,0.45)]',
     avatar:
-      'bg-gradient-to-br from-[#F7C65E] via-[#E5A332] to-[#DC7310] text-[#032453] ring-[#FEF2EB]/90',
-    name: 'text-[#F6C86E]',
-    action: 'text-[#FEF2EB]',
-    quote: 'text-[#F6C86E]',
-    icon: 'text-[#DC7310]',
-    close: 'text-[#E8C7A5]/75 hover:bg-[#FEF2EB]/10 hover:text-[#FEF2EB]',
+      'bg-gradient-to-br from-[#FDE68A] via-[#F59E0B] to-[#DC2626] text-[#2A070E] ring-[#FFF7F2]/90',
+    name: 'text-[#FDE68A]',
+    action: 'text-[#FFF7F2]',
+    quote: 'text-[#FCA5A5]',
+    icon: 'text-[#FBBF24]',
+    close: 'text-[#FDE68A]/75 hover:bg-[#FFF7F2]/10 hover:text-white',
   },
-  'ivory-gold': {
-    card: 'border-[#C79A50] bg-[#FEF2EB] shadow-[0_12px_28px_-8px_rgba(3,36,83,0.28),0_0_14px_-4px_rgba(199,154,80,0.35)]',
-    avatar: 'bg-[#032453] text-[#F6C86E] ring-[#C79A50]/85',
-    name: 'text-[#032453]',
-    action: 'text-[#252525]/90',
-    quote: 'text-[#B35906]',
-    icon: 'text-[#DC7310]',
-    close: 'text-[#032453]/55 hover:bg-[#032453]/10 hover:text-[#032453]',
-  },
-  'saffron-navy': {
-    card: 'border-[#DC7310] bg-[#061B3B] shadow-[0_12px_28px_-8px_rgba(6,27,59,0.75),0_0_16px_-4px_rgba(220,115,16,0.42)]',
+  'obsidian-amber': {
+    card: 'border-[#EF4444] bg-[#16060B] shadow-[0_14px_30px_-8px_rgba(0,0,0,0.8),0_0_16px_-4px_rgba(239,68,68,0.45)]',
     avatar:
-      'bg-gradient-to-br from-[#DC7310] to-[#B35906] text-[#FEF2EB] ring-[#E8C7A5]/90',
-    name: 'text-[#E8C7A5]',
-    action: 'text-[#FEF2EB]',
-    quote: 'text-[#F7C65E]',
-    icon: 'text-[#F7C65E]',
-    close: 'text-[#E8C7A5]/75 hover:bg-[#FEF2EB]/10 hover:text-[#FEF2EB]',
+      'bg-gradient-to-br from-[#DC2626] to-[#991B1B] text-[#FDE68A] ring-[#F59E0B]/85',
+    name: 'text-[#FDE68A]',
+    action: 'text-[#FFF7F2]',
+    quote: 'text-[#FBBF24]',
+    icon: 'text-[#F97316]',
+    close: 'text-[#FCA5A5]/75 hover:bg-[#FFF7F2]/10 hover:text-white',
   },
-  'sage-ivory': {
-    card: 'border-[#6D8353] bg-[#FDF0F1] shadow-[0_12px_28px_-8px_rgba(3,36,83,0.25),0_0_14px_-4px_rgba(109,131,83,0.3)]',
-    avatar: 'bg-[#6D8353] text-[#FEF2EB] ring-[#C79A50]/80',
-    name: 'text-[#032453]',
-    action: 'text-[#252525]/85',
-    quote: 'text-[#4D6137]',
-    icon: 'text-[#6D8353]',
-    close: 'text-[#032453]/55 hover:bg-[#032453]/10 hover:text-[#032453]',
+  'ember-navy': {
+    card: 'border-[#F97316] bg-[#0B1224] shadow-[0_14px_30px_-8px_rgba(0,0,0,0.8),0_0_16px_-4px_rgba(249,115,22,0.42)]',
+    avatar:
+      'bg-gradient-to-br from-[#F97316] to-[#B91C1C] text-[#FFF7F2] ring-[#FDE68A]/85',
+    name: 'text-[#FDE68A]',
+    action: 'text-[#FFF7F2]',
+    quote: 'text-[#FDBA74]',
+    icon: 'text-[#FBBF24]',
+    close: 'text-[#FDE68A]/75 hover:bg-[#FFF7F2]/10 hover:text-white',
+  },
+  'burgundy-gold': {
+    card: 'border-[#FBBF24] bg-[#290811] shadow-[0_14px_30px_-8px_rgba(220,38,38,0.55),0_0_16px_-4px_rgba(251,191,36,0.38)]',
+    avatar: 'bg-[#FDE68A] text-[#450A0A] ring-[#EF4444]/85',
+    name: 'text-[#FDE68A]',
+    action: 'text-[#FFF7F2]',
+    quote: 'text-[#FCA5A5]',
+    icon: 'text-[#F59E0B]',
+    close: 'text-[#FDE68A]/75 hover:bg-[#FFF7F2]/10 hover:text-white',
   },
 };
 
@@ -273,7 +274,7 @@ export const ApplicationToastPopup: React.FC = () => {
       role="status"
       aria-live="polite"
       aria-atomic="true"
-      className={`fixed bottom-[70px] left-2.5 z-50 w-fit max-w-[238px] transition-all duration-500 ease-out sm:left-4 sm:max-w-[300px] md:bottom-5 md:left-5 ${
+      className={`fixed bottom-[70px] left-2.5 z-50 w-fit max-w-[242px] transition-all duration-500 ease-out sm:left-4 sm:max-w-[300px] md:bottom-5 md:left-5 ${
         isVisible
           ? 'pointer-events-auto translate-y-0 opacity-100'
           : 'pointer-events-none translate-y-3 opacity-0'
@@ -287,9 +288,8 @@ export const ApplicationToastPopup: React.FC = () => {
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={isVisible ? 0 : -1}
-          className="flex min-w-0 flex-1 items-center gap-2.5 touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8C7A5] sm:gap-3"
+          className="flex min-w-0 flex-1 items-center gap-2.5 touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FDE68A] sm:gap-3"
         >
-          {/* Compact Circular Monogram Badge */}
           <div
             aria-hidden="true"
             className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-bold tracking-wide ring-1 sm:h-9 sm:w-9 sm:text-xs sm:ring-2 ${theme.avatar}`}
@@ -297,7 +297,6 @@ export const ApplicationToastPopup: React.FC = () => {
             {current.initials}
           </div>
 
-          {/* Compact Notification Copy */}
           <div className="min-w-0">
             <p className="truncate text-[11px] leading-tight sm:text-xs">
               <span className={`font-bold ${theme.name}`}>{current.name}</span>{' '}
@@ -315,13 +314,12 @@ export const ApplicationToastPopup: React.FC = () => {
           </div>
         </a>
 
-        {/* Compact Dismiss Button */}
         <button
           type="button"
           onClick={() => setIsVisible(false)}
           tabIndex={isVisible ? 0 : -1}
           aria-label="Dismiss notification"
-          className={`absolute right-1.5 top-1/2 -translate-y-1/2 rounded-md p-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8C7A5] ${theme.close}`}
+          className={`absolute right-1.5 top-1/2 -translate-y-1/2 rounded-md p-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FDE68A] ${theme.close}`}
         >
           <X className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
         </button>

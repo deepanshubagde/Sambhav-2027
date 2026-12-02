@@ -36,8 +36,10 @@ export const EVENT_DETAILS = {
   venueNote:
     'The exact venue address in Nagpur will be shared directly with confirmed participants.',
   entryMode: 'Application Based',
-  entrySubtext: 'Selection-based · Offline, in-person experience',
-  capacityDisplay: 'Limited seats only',
+  entrySubtext: 'Selection-based · Closing permanently on 5 December at 11:59 PM',
+  applicationDeadline: '5 December · 11:59 PM',
+  daysRemainingLabel: 'Only 3 Days Remaining to Apply',
+  capacityDisplay: 'Limited seats only · Final 3 days',
   formatDisplay: 'Offline, in-person experience',
   supportPhone: '9545205982',
   supportPhoneHref: 'tel:+919545205982',

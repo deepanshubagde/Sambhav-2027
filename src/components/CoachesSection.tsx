@@ -8,9 +8,8 @@ interface PortraitBackdropProps {
 
 /**
  * Custom sunrise, Dhammachakra halo, temple arch, Bodhi leaves, and distant
- * mountain-horizon backdrop echoing the official SAMBHAV 2027 banner aesthetic.
- * Keeps a bright sunlit center so both transparent PNG and studio-white JPG
- * portraits stay vivid and cohesive.
+ * mountain-horizon backdrop. Keeps a bright sunlit center so both transparent PNG
+ * and studio-white JPG (mix-blend-multiply) coach portraits stay vivid and clean.
  */
 const CoachPortraitBackdrop: React.FC<PortraitBackdropProps> = ({ mirror = false }) => (
   <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -31,7 +30,6 @@ const CoachPortraitBackdrop: React.FC<PortraitBackdropProps> = ({ mirror = false
       className={`absolute inset-0 h-full w-full ${mirror ? '-scale-x-100' : ''}`}
       preserveAspectRatio="xMidYMid slice"
     >
-      {/* Subtle Nalanda-inspired double arch frame */}
       <path
         d="M28 398V176C28 84 104 24 200 24C296 24 372 84 372 176V398"
         stroke="#C79A50"
@@ -45,12 +43,10 @@ const CoachPortraitBackdrop: React.FC<PortraitBackdropProps> = ({ mirror = false
         strokeWidth="0.85"
       />
 
-      {/* Concentric sunrise / Dhammachakra-inspired geometric halo behind shoulders & head */}
       <g opacity="0.28" stroke="#C79A50">
         <circle cx="200" cy="148" r="118" strokeWidth="0.9" strokeDasharray="3 5" />
         <circle cx="200" cy="148" r="96" strokeWidth="0.8" />
         <circle cx="200" cy="148" r="76" strokeWidth="0.6" strokeOpacity="0.65" />
-        {/* 8 delicate radial spokes extending outward near the perimeter */}
         <line x1="200" y1="30" x2="200" y2="52" strokeWidth="0.9" />
         <line x1="82" y1="148" x2="104" y2="148" strokeWidth="0.9" />
         <line x1="296" y1="148" x2="318" y2="148" strokeWidth="0.9" />
@@ -60,7 +56,6 @@ const CoachPortraitBackdrop: React.FC<PortraitBackdropProps> = ({ mirror = false
         <line x1="284" y1="232" x2="268" y2="216" strokeWidth="0.9" />
       </g>
 
-      {/* Delicate golden Bodhi leaves draping from the upper corner (echoing the main banner) */}
       <g opacity="0.42" fill="#B67628">
         <path
           d="M-4 8C34 18 68 38 98 68"
@@ -76,7 +71,6 @@ const CoachPortraitBackdrop: React.FC<PortraitBackdropProps> = ({ mirror = false
         <path d="M52 46C41 51 38 64 46 70C55 67 58 55 52 46Z" fillOpacity="0.65" />
       </g>
 
-      {/* Subtle distant mountain silhouette horizon along the bottom flanks */}
       <path
         d="M0 342L52 312L108 328L168 304L228 326L294 302L356 322L400 304V400H0V342Z"
         fill="#032453"
@@ -89,14 +83,12 @@ const CoachPortraitBackdrop: React.FC<PortraitBackdropProps> = ({ mirror = false
       />
     </svg>
 
-    {/* Soft warm corner vignette for studio depth */}
     <div className="absolute inset-0 bg-[radial-gradient(ellipse_85%_85%_at_50%_45%,transparent_55%,rgba(3,36,83,0.09)_100%)]" />
   </div>
 );
 
 /**
- * Dignified waist-up editorial silhouette for the Surprise Guest, matching the
- * exact sunrise arch & Dhammachakra halo backdrop of the other coach portraits.
+ * Dignified waist-up editorial silhouette for the Surprise Guest (no question mark).
  */
 const MysteryGuestPortrait: React.FC = () => (
   <div className="relative z-10 flex h-full w-full items-end justify-center">
@@ -119,7 +111,6 @@ const MysteryGuestPortrait: React.FC = () => (
         </linearGradient>
       </defs>
 
-      {/* Waist-up speaker silhouette with subtle golden rim highlight */}
       <path
         d="M180 76C209 76 230 98 230 128C230 156 211 178 180 178C149 178 130 156 130 128C130 98 151 76 180 76Z"
         fill="url(#mysterySilhouette)"
@@ -134,8 +125,7 @@ const MysteryGuestPortrait: React.FC = () => (
       />
     </svg>
 
-    {/* Subtle golden reveal ribbon */}
-    <span className="pointer-events-none absolute bottom-7 z-30 rounded-sm border border-[#C79A50]/75 bg-[#032453]/92 px-3.5 py-1 text-[10px] font-semibold tracking-[0.22em] text-[#F6C86E] uppercase shadow-sm">
+    <span className="pointer-events-none absolute bottom-7 z-30 rounded-sm border border-[#F59E0B]/80 bg-[#7F1D1D]/95 px-3.5 py-1 text-[10px] font-bold tracking-[0.22em] text-[#FDE68A] uppercase shadow-sm">
       Revealing Soon
     </span>
   </div>
@@ -147,35 +137,40 @@ export const CoachesSection: React.FC = () => {
   return (
     <section
       aria-label="Coaches and Guiding Philosophy"
-      className="border-t border-[#C79A50]/30 bg-[#FDF0F1] py-20 text-[#252525] sm:py-24"
+      className="relative overflow-hidden border-t border-[#EF4444]/30 bg-gradient-to-b from-[#0E0712] via-[#17060C] to-[#120509] py-20 text-[#FFF7F2] sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_75%_55%_at_50%_0%,rgba(220,38,38,0.16),transparent_80%)]"
+      />
+
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         {/* Revered Buddha Quote on Mind & Manifestation */}
-        <figure className="mx-auto mb-14 max-w-3xl rounded-2xl border border-[#C79A50]/40 bg-[#FEF2EB]/85 px-6 py-9 text-center sm:mb-16 sm:px-12 sm:py-11">
-          <DhammachakraMotif className="mx-auto h-8 w-8 text-[#C79A50]" />
-          <blockquote className="mt-5 font-serif text-2xl font-medium italic leading-relaxed text-[#032453] sm:text-3xl">
+        <figure className="mx-auto mb-14 max-w-3xl rounded-2xl border border-[#F59E0B]/40 bg-gradient-to-b from-[#250A12]/90 to-[#15060B]/95 px-6 py-9 text-center shadow-[0_24px_60px_-24px_rgba(220,38,38,0.35)] sm:mb-16 sm:px-12 sm:py-11">
+          <DhammachakraMotif className="mx-auto h-8 w-8 text-[#F59E0B]" />
+          <blockquote className="mt-5 font-serif text-2xl font-medium italic leading-relaxed text-[#FFF7F2] sm:text-3xl">
             &ldquo;All that we are is the result of what we have thought. The mind is
             everything. What we think, we become.&rdquo;
           </blockquote>
           <div
             aria-hidden="true"
-            className="mx-auto mt-6 h-px w-20 bg-[#C79A50]/75"
+            className="mx-auto mt-6 h-px w-20 bg-[#EF4444]/75"
           />
-          <figcaption className="mt-4 text-xs font-semibold tracking-[0.22em] text-[#B35906] uppercase">
+          <figcaption className="mt-4 text-xs font-bold tracking-[0.22em] text-[#FDE68A] uppercase">
             By Buddha
           </figcaption>
         </figure>
 
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold tracking-[0.22em] text-[#B35906] uppercase">
+          <p className="text-xs font-bold tracking-[0.22em] text-[#FCA5A5] uppercase">
             Guided In Person By
           </p>
-          <h2 className="mt-3 font-serif text-[clamp(1.9rem,3.6vw,2.9rem)] font-semibold leading-[1.15] text-[#032453]">
+          <h2 className="mt-3 font-serif text-[clamp(1.9rem,3.6vw,2.9rem)] font-semibold leading-[1.15] text-[#FFF7F2]">
             Your Transformation Coaches
           </h2>
-          <p className="mt-3 text-base text-[#252525]/80">
+          <p className="mt-3 text-base text-[#FDE6D8]/80">
             {EVENT_DETAILS.brand} ·{' '}
-            <span className="font-serif italic text-[#032453]">
+            <span className="font-serif italic text-[#FDE68A]">
               {EVENT_DETAILS.brandTagline}
             </span>
           </p>
@@ -189,7 +184,7 @@ export const CoachesSection: React.FC = () => {
             return (
               <div
                 key={coach.name}
-                className="flex flex-col overflow-hidden rounded-xl border border-[#C79A50]/45 bg-[#FEF2EB]"
+                className="flex flex-col overflow-hidden rounded-xl border border-[#EF4444]/40 bg-gradient-to-b from-[#250A12] to-[#16060B] shadow-[0_22px_48px_-22px_rgba(0,0,0,0.65)]"
               >
                 {/* Half-portrait frame with rich sunrise backdrop */}
                 <a
@@ -197,7 +192,7 @@ export const CoachesSection: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Apply for SAMBHAV 2027 with ${coach.name}`}
-                  className="group relative block aspect-square w-full cursor-pointer overflow-hidden border-b border-[#C79A50]/30 touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC7310]"
+                  className="group relative block aspect-square w-full cursor-pointer overflow-hidden border-b border-[#EF4444]/35 touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FDE68A]"
                 >
                   <CoachPortraitBackdrop mirror={coach.position === 'right'} />
 
@@ -208,7 +203,7 @@ export const CoachesSection: React.FC = () => {
                       </div>
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-t from-[#FEF2EB] via-[#FEF2EB]/55 to-transparent"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-t from-[#240A12] via-[#240A12]/50 to-transparent"
                       />
                     </>
                   ) : !hasError && coach.photoSrc ? (
@@ -228,15 +223,15 @@ export const CoachesSection: React.FC = () => {
                             : 'drop-shadow-[0_12px_24px_rgba(3,36,83,0.14)]'
                         }`}
                       />
-                      {/* Gentle bottom feather blending waist edge smoothly into the card surface */}
+                      {/* Gentle bottom feather blending waist edge smoothly into the dark crimson card */}
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-t from-[#FEF2EB] via-[#FEF2EB]/55 to-transparent"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-t from-[#240A12] via-[#240A12]/45 to-transparent"
                       />
                     </>
                   ) : (
                     <div className="relative z-10 flex h-full w-full flex-col items-center justify-center p-6 text-center">
-                      <LotusEmblem className="h-10 w-10 text-[#C79A50]" />
+                      <LotusEmblem className="h-10 w-10 text-[#F59E0B]" />
                       <p className="mt-3 font-serif text-2xl font-semibold text-[#032453]">
                         {coach.name}
                       </p>
@@ -247,20 +242,20 @@ export const CoachesSection: React.FC = () => {
                 {/* Coach Details Below Photo */}
                 <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
                   <div>
-                    <div className="flex items-center justify-between border-b border-[#C79A50]/30 pb-3.5">
-                      <span className="text-xs font-semibold tracking-[0.18em] text-[#B35906] uppercase tabular-nums">
+                    <div className="flex items-center justify-between border-b border-[#EF4444]/25 pb-3.5">
+                      <span className="text-xs font-bold tracking-[0.18em] text-[#F97316] uppercase tabular-nums">
                         0{idx + 1} · {coach.title}
                       </span>
-                      <LotusEmblem className="h-4 w-4 shrink-0 text-[#C79A50]" />
+                      <LotusEmblem className="h-4 w-4 shrink-0 text-[#F59E0B]" />
                     </div>
 
-                    <h3 className="mt-4 font-serif text-2xl font-semibold text-[#032453] sm:text-[1.75rem]">
+                    <h3 className="mt-4 font-serif text-2xl font-semibold text-[#FFF7F2] sm:text-[1.75rem]">
                       {coach.name}
                     </h3>
-                    <p className="mt-1 text-sm font-semibold tracking-wide text-[#6D8353]">
+                    <p className="mt-1 text-sm font-semibold tracking-wide text-[#FDE68A]">
                       {coach.title}
                     </p>
-                    <p className="mt-3.5 text-sm leading-relaxed text-[#252525]/85 sm:text-[15px]">
+                    <p className="mt-3.5 text-sm leading-relaxed text-[#FDE6D8]/80 sm:text-[15px]">
                       {coach.focus}
                     </p>
                   </div>

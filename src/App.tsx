@@ -1,3 +1,4 @@
+import { UrgentTopBanner } from './components/UrgentTopBanner';
 import { HeroSection } from './components/HeroSection';
 import { ProblemSection } from './components/ProblemSection';
 import { IntroducingSection } from './components/IntroducingSection';
@@ -10,24 +11,28 @@ import { FaqSection } from './components/FaqSection';
 import { SupportSection } from './components/SupportSection';
 import { MobileStickyCta } from './components/MobileStickyCta';
 import { ApplicationToastPopup } from './components/ApplicationToastPopup';
+import { useApplicationCountdown } from './hooks/useApplicationCountdown';
 
 export default function App() {
+  const countdown = useApplicationCountdown();
+
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#FEF2EB] text-[#252525]">
+    <div className="min-h-screen overflow-x-clip bg-[#14060A] text-[#FFF7F2]">
+      <UrgentTopBanner countdown={countdown} />
       <main className="pb-20 md:pb-0">
-        <HeroSection />
+        <HeroSection countdown={countdown} />
         <ProblemSection />
         <IntroducingSection />
         <FrameworkSection />
         <WhatYouGetSection />
         <SessionInclusionsSection />
         <CoachesSection />
-        <TicketSection />
+        <TicketSection countdown={countdown} />
         <FaqSection />
         <SupportSection />
       </main>
       <ApplicationToastPopup />
-      <MobileStickyCta />
+      <MobileStickyCta countdown={countdown} />
     </div>
   );
 }
