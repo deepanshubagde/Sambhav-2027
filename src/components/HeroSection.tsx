@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
 import {
-  AlertTriangle,
   ArrowRight,
   Calendar,
   ClipboardCheck,
   Clock,
-  Flame,
   MapPin,
 } from 'lucide-react';
 import {
@@ -13,8 +11,6 @@ import {
   EVENT_BANNER_SRC,
   EVENT_DETAILS,
 } from '../config/event';
-import type { CountdownState } from '../hooks/useApplicationCountdown';
-import { CountdownClock } from './CountdownClock';
 import { DhammachakraMotif } from './Motifs';
 
 const PILLARS = [
@@ -23,11 +19,7 @@ const PILLARS = [
   { number: '03', label: 'RISING', note: '2027 vision & aligned action' },
 ];
 
-interface HeroSectionProps {
-  countdown: CountdownState;
-}
-
-export const HeroSection: React.FC<HeroSectionProps> = ({ countdown }) => {
+export const HeroSection: React.FC = () => {
   const [imageError, setImageError] = useState(false);
 
   return (
@@ -56,24 +48,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ countdown }) => {
       <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         {/* Top Brand & Event Lockup */}
         <div className="mx-auto max-w-3xl text-center">
-          {/* High-Impact Urgency Flag */}
-          <div className="mb-4">
-            <a
-              href={APPLICATION_FORM_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-md border border-[#F59E0B]/70 bg-gradient-to-r from-[#991B1B] via-[#DC2626] to-[#991B1B] px-4 py-2 text-[11px] font-extrabold tracking-[0.16em] text-white uppercase shadow-[0_12px_28px_-6px_rgba(220,38,38,0.65)] touch-manipulation transition-transform hover:scale-[1.01] sm:px-5 sm:text-xs"
-            >
-              <span className="inline-flex items-center gap-2">
-                <Flame
-                  aria-hidden="true"
-                  className="h-3.5 w-3.5 shrink-0 animate-pulse text-[#FDE68A]"
-                />
-                <span>Final Call · Only 3 Days Remaining to Apply</span>
-              </span>
-            </a>
-          </div>
-
           <p className="inline-flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-[#FDE68A] uppercase">
             <span className="h-px w-6 bg-[#DC2626]" aria-hidden="true" />
             Monkhood Club Presents
@@ -106,24 +80,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ countdown }) => {
           <p className="mx-auto mt-4 max-w-2xl text-base font-medium leading-relaxed text-[#FDE6D8]/90 sm:text-lg">
             Release Your Inner Blockers. Manifest the Life You Desire Through the Timeless Wisdom of Buddha.
           </p>
-
-          {/* Dedicated Final 3-Day Application Countdown Command Box */}
-          <div className="mx-auto mt-7 max-w-xl rounded-2xl border border-[#EF4444]/60 bg-gradient-to-b from-[#2A0A12]/95 via-[#1C070D]/95 to-[#130509]/95 p-5 shadow-[0_24px_60px_-18px_rgba(220,38,38,0.45),inset_0_1px_0_rgba(253,230,138,0.16)] sm:p-6">
-            <p className="inline-flex items-center justify-center gap-2 text-xs font-extrabold tracking-[0.18em] text-[#FCA5A5] uppercase">
-              <AlertTriangle className="h-4 w-4 shrink-0 text-[#FBBF24]" aria-hidden="true" />
-              <span>Only 3 Days Remaining — Closing Permanently on 5 Dec</span>
-            </p>
-
-            <p className="mt-2 text-xs leading-relaxed text-[#FDE6D8]/85 sm:text-sm">
-              Applications are reviewed in order of submission. Once the window closes on the{' '}
-              <span className="font-bold text-[#FDE68A]">5th at 11:59 PM</span>, no new
-              applications will be accepted.
-            </p>
-
-            <div className="mt-4">
-              <CountdownClock countdown={countdown} />
-            </div>
-          </div>
 
           {/* Above-the-fold Event Info Strip */}
           <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-y border-[#EF4444]/35 py-3 text-sm text-[#FFF7F2]">

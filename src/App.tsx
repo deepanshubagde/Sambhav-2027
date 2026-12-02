@@ -20,7 +20,7 @@ export default function App() {
     <div className="min-h-screen overflow-x-clip bg-[#14060A] text-[#FFF7F2]">
       <UrgentTopBanner countdown={countdown} />
       <main className="pb-20 md:pb-0">
-        <HeroSection countdown={countdown} />
+        <HeroSection />
         <ProblemSection />
         <IntroducingSection />
         <FrameworkSection />
