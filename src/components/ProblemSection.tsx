@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { APPLICATION_FORM_LINK } from '../config/event';
+import type { CountdownState } from '../hooks/useApplicationCountdown';
 import { StupaHorizonDivider } from './Motifs';
 
 const YEARLY_PROMISES = [
@@ -12,7 +13,11 @@ const YEARLY_PROMISES = [
   "This year, I'll finally prioritise myself.",
 ];
 
-export const ProblemSection: React.FC = () => {
+interface ProblemSectionProps {
+  countdown: CountdownState;
+}
+
+export const ProblemSection: React.FC<ProblemSectionProps> = ({ countdown }) => {
   return (
     <section
       aria-label="Why Resolutions Fade"
@@ -91,7 +96,7 @@ export const ProblemSection: React.FC = () => {
             stronger mindset and meaningful action.
           </p>
           <p className="mt-4 text-xs font-bold tracking-[0.16em] text-[#FCA5A5] uppercase sm:text-sm">
-            Only 3 days remain to apply — Applications close permanently on 5 December.
+            {countdown.remainSentenceLabel} — Applications close permanently on 5 December.
           </p>
           <div className="mt-6">
             <a

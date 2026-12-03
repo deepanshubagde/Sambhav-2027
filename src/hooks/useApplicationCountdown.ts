@@ -5,7 +5,17 @@ export interface CountdownState {
   hours: string;
   minutes: string;
   seconds: string;
+  daysNumber: number;
+  hoursNumber: number;
   totalMs: number;
+  /** e.g. "2 Days Left", "1 Day Left", "Last Day · 14h Left" */
+  shortLeftLabel: string;
+  /** e.g. "Only 2 Days Left", "Only 1 Day Left", "Final Day · Only 14h Left" */
+  onlyLeftLabel: string;
+  /** e.g. "Only 2 days remain to apply", "Only 1 day remains to apply" */
+  remainSentenceLabel: string;
+  /** e.g. "Final 2 days", "Final day", "Closing today" */
+  finalPeriodLabel: string;
 }
 
 const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
@@ -27,7 +37,6 @@ function resolveClosingTimestamp(): number {
   const istDay = istNow.getUTCDate();
 
   if (istDay >= 1 && istDay <= 5) {
-    // 5th of the current month at 23:59:59 IST
     const targetUtcMs =
       Date.UTC(istYear, istMonth, 5, 23, 59, 59) - istOffsetMs;
     if (targetUtcMs > nowMs) {
@@ -35,7 +44,6 @@ function resolveClosingTimestamp(): number {
     }
   }
 
-  // Fallback for dates past the 5th: persistent live 3-day window
   if (typeof window !== 'undefined') {
     try {
       const saved = window.localStorage.getItem(FALLBACK_STORAGE_KEY);
@@ -56,6 +64,51 @@ function resolveClosingTimestamp(): number {
   return nowMs + THREE_DAYS_MS;
 }
 
+function buildDynamicLabels(days: number, hours: number, totalMs: number) {
+  if (days >= 2) {
+    return {
+      shortLeftLabel: `${days} Days Left`,
+      onlyLeftLabel: `Only ${days} Days Left`,
+      remainSentenceLabel: `Only ${days} days remain to apply`,
+      finalPeriodLabel: `Final ${days} days`,
+    };
+  }
+
+  if (days === 1) {
+    return {
+      shortLeftLabel: '1 Day Left',
+      onlyLeftLabel: 'Only 1 Day Left',
+      remainSentenceLabel: 'Only 1 day remains to apply',
+      finalPeriodLabel: 'Final day',
+    };
+  }
+
+  if (hours >= 1) {
+    return {
+      shortLeftLabel: `Last Day · ${hours}h Left`,
+      onlyLeftLabel: `Final Day · Only ${hours}h Left`,
+      remainSentenceLabel: `Only ${hours} ${hours === 1 ? 'hour remains' : 'hours remain'} to apply`,
+      finalPeriodLabel: 'Closing today',
+    };
+  }
+
+  if (totalMs > 0) {
+    return {
+      shortLeftLabel: 'Closing Tonight',
+      onlyLeftLabel: 'Final Minutes Left',
+      remainSentenceLabel: 'Final minutes remain to apply',
+      finalPeriodLabel: 'Closing now',
+    };
+  }
+
+  return {
+    shortLeftLabel: 'Closing Now',
+    onlyLeftLabel: 'Applications Closing',
+    remainSentenceLabel: 'Applications are closing now',
+    finalPeriodLabel: 'Closing now',
+  };
+}
+
 function formatCountdown(targetMs: number): CountdownState {
   const diff = Math.max(0, targetMs - Date.now());
   const totalSeconds = Math.floor(diff / 1000);
@@ -69,7 +122,10 @@ function formatCountdown(targetMs: number): CountdownState {
     hours: String(hours).padStart(2, '0'),
     minutes: String(minutes).padStart(2, '0'),
     seconds: String(seconds).padStart(2, '0'),
+    daysNumber: days,
+    hoursNumber: hours,
     totalMs: diff,
+    ...buildDynamicLabels(days, hours, diff),
   };
 }
 

@@ -10,14 +10,14 @@ interface MobileStickyCtaProps {
 export const MobileStickyCta: React.FC<MobileStickyCtaProps> = ({ countdown }) => {
   return (
     <div
-      aria-label="Quick application — Only 3 days remaining"
+      aria-label={`Quick application — ${countdown.onlyLeftLabel}`}
       className="fixed inset-x-0 bottom-0 z-40 border-t border-[#EF4444]/65 bg-[#1B060C]/95 px-3.5 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-[0_-10px_30px_-8px_rgba(0,0,0,0.7)] backdrop-blur-md md:hidden"
     >
       <div className="mx-auto flex max-w-lg items-center justify-between gap-2.5">
         <div className="min-w-0">
           <p className="flex items-center gap-1.5 truncate text-xs font-extrabold tracking-wide text-[#FDE68A] uppercase">
             <Flame className="h-3.5 w-3.5 shrink-0 animate-pulse text-[#F97316]" aria-hidden="true" />
-            <span className="truncate">Only 3 Days Left</span>
+            <span className="truncate">{countdown.onlyLeftLabel}</span>
           </p>
           <p className="mt-0.5 truncate font-mono text-[11px] font-bold text-[#FCA5A5] tabular-nums">
             Closes 5 Dec · {countdown.days}d:{countdown.hours}h:{countdown.minutes}m:{countdown.seconds}s

@@ -18,7 +18,7 @@ export const UrgentTopBanner: React.FC<UrgentTopBannerProps> = ({ countdown }) =
         <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] font-bold tracking-[0.12em] uppercase sm:text-xs">
           <span className="inline-flex items-center gap-1.5 text-[#FDE68A]">
             <Flame className="h-3.5 w-3.5 shrink-0 animate-pulse text-[#FBBF24]" aria-hidden="true" />
-            <span>Only 3 Days Left</span>
+            <span>{countdown.onlyLeftLabel}</span>
           </span>
           <span aria-hidden="true" className="text-white/45">
             ·

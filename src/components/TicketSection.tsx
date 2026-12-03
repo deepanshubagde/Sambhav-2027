@@ -22,7 +22,7 @@ export const TicketSection: React.FC<TicketSectionProps> = ({ countdown }) => {
   return (
     <section
       id="apply"
-      aria-label="Apply for SAMBHAV 2027 — Final 3 Days"
+      aria-label={`Apply for SAMBHAV 2027 — ${countdown.onlyLeftLabel}`}
       className="relative overflow-hidden border-t border-[#EF4444]/35 bg-gradient-to-b from-[#1E070E] via-[#2A0912] to-[#120509] py-20 text-[#FFF7F2] sm:py-28"
     >
       {/* Dramatic crimson spotlight behind final application vault card */}
@@ -36,7 +36,7 @@ export const TicketSection: React.FC<TicketSectionProps> = ({ countdown }) => {
           <div className="flex flex-col items-center text-center">
             <span className="inline-flex items-center gap-2 rounded-md border border-[#FBBF24]/60 bg-[#DC2626] px-4 py-1.5 text-[11px] font-extrabold tracking-[0.18em] text-white uppercase shadow-md">
               <Flame className="h-3.5 w-3.5 animate-pulse text-[#FDE68A]" aria-hidden="true" />
-              <span>Final Call · Only 3 Days Left to Apply</span>
+              <span>Final Call · {countdown.onlyLeftLabel}</span>
             </span>
 
             <DhammachakraMotif className="mt-5 h-10 w-10 text-[#F59E0B]" />
@@ -85,7 +85,7 @@ export const TicketSection: React.FC<TicketSectionProps> = ({ countdown }) => {
                 <span>Application Deadline</span>
               </dt>
               <dd className="font-extrabold text-[#FDE68A] tabular-nums">
-                {EVENT_DETAILS.applicationDeadline} (Only 3 Days Left)
+                {EVENT_DETAILS.applicationDeadline} ({countdown.onlyLeftLabel})
               </dd>
             </div>
 
@@ -130,7 +130,7 @@ export const TicketSection: React.FC<TicketSectionProps> = ({ countdown }) => {
                 <span>Seats</span>
               </dt>
               <dd className="font-bold text-[#FCA5A5]">
-                {EVENT_DETAILS.capacityDisplay}
+                {EVENT_DETAILS.capacityDisplay} · {countdown.finalPeriodLabel}
               </dd>
             </div>
           </dl>

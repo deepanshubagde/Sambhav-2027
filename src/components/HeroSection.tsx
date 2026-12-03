@@ -11,6 +11,7 @@ import {
   EVENT_BANNER_SRC,
   EVENT_DETAILS,
 } from '../config/event';
+import type { CountdownState } from '../hooks/useApplicationCountdown';
 import { DhammachakraMotif } from './Motifs';
 
 const PILLARS = [
@@ -19,12 +20,16 @@ const PILLARS = [
   { number: '03', label: 'RISING', note: '2027 vision & aligned action' },
 ];
 
-export const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  countdown: CountdownState;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ countdown }) => {
   const [imageError, setImageError] = useState(false);
 
   return (
     <section
-      aria-label="SAMBHAV 2027 Hero — Final 3 Days to Apply"
+      aria-label={`SAMBHAV 2027 Hero — ${countdown.onlyLeftLabel}`}
       className="relative overflow-hidden bg-gradient-to-b from-[#1D070D] via-[#15060B] to-[#0D050A] pt-8 pb-16 text-[#FFF7F2] sm:pt-12 sm:pb-24"
     >
       {/* Dramatic crimson-ember & molten-gold urgency atmosphere */}
@@ -117,12 +122,12 @@ export const HeroSection: React.FC = () => {
             href={APPLICATION_FORM_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Apply for SAMBHAV 2027 — Only 3 days remaining before applications close on 5 Dec"
+            aria-label={`Apply for SAMBHAV 2027 — ${countdown.remainSentenceLabel} before applications close on 5 Dec`}
             className="group relative mx-auto block aspect-video w-full cursor-pointer overflow-hidden rounded-xl border-2 border-[#EF4444]/65 bg-[#1B080D] shadow-[0_28px_70px_-18px_rgba(220,38,38,0.42)] touch-manipulation transition-all duration-300 hover:border-[#FBBF24] hover:shadow-[0_32px_80px_-16px_rgba(220,38,38,0.58)] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FBBF24]"
           >
             <span className="pointer-events-none absolute top-2.5 right-2.5 z-20 inline-flex items-center gap-1.5 rounded bg-[#DC2626]/95 px-2.5 py-1 text-[10px] font-extrabold tracking-[0.14em] text-white uppercase shadow-md backdrop-blur-sm sm:top-3.5 sm:right-3.5 sm:px-3 sm:text-[11px]">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
-              Closes 5 Dec · 3 Days Left
+              Closes 5 Dec · {countdown.shortLeftLabel}
             </span>
 
             {!imageError ? (
@@ -185,7 +190,7 @@ export const HeroSection: React.FC = () => {
               rel="noopener noreferrer"
               className="cta-urgent-glow cta-shiny inline-flex min-h-[58px] items-center justify-center gap-3 rounded-lg border border-[#FBBF24]/75 bg-gradient-to-r from-[#B91C1C] via-[#DC2626] to-[#C2410C] px-7 py-4 text-center text-sm font-extrabold tracking-[0.08em] text-[#FFF7F2] uppercase transition-all duration-200 hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FBBF24] sm:px-10 sm:text-base"
             >
-              <span>APPLY NOW — ONLY 3 DAYS LEFT</span>
+              <span>APPLY NOW — {countdown.onlyLeftLabel}</span>
               <ArrowRight className="cta-arrow-glide h-4 w-4 shrink-0 text-[#FDE68A]" aria-hidden="true" />
             </a>
 

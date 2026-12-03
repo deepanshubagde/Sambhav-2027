@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, Flame } from 'lucide-react';
 import { APPLICATION_FORM_LINK, SAMBHAV_RESOURCES } from '../config/event';
+import type { CountdownState } from '../hooks/useApplicationCountdown';
 import { DhammachakraMotif, LotusEmblem, StupaHorizonDivider } from './Motifs';
 
 const FallbackVisual: React.FC<{ title: string }> = ({ title }) => (
@@ -10,7 +11,11 @@ const FallbackVisual: React.FC<{ title: string }> = ({ title }) => (
   </div>
 );
 
-export const WhatYouGetSection: React.FC = () => {
+interface WhatYouGetSectionProps {
+  countdown: CountdownState;
+}
+
+export const WhatYouGetSection: React.FC<WhatYouGetSectionProps> = ({ countdown }) => {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const handleImageError = (id: string) => {
@@ -116,7 +121,7 @@ export const WhatYouGetSection: React.FC = () => {
 
           <p className="mt-4 inline-flex items-center justify-center gap-2 text-xs font-extrabold tracking-[0.16em] text-[#FCA5A5] uppercase sm:text-sm">
             <Flame className="h-4 w-4 shrink-0 animate-pulse text-[#FBBF24]" aria-hidden="true" />
-            <span>Only 3 Days Left — Applications Close Permanently on 5 Dec</span>
+            <span>{countdown.onlyLeftLabel} — Applications Close Permanently on 5 Dec</span>
           </p>
 
           <div className="mt-6 flex flex-col items-center">
