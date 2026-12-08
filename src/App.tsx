@@ -1,38 +1,38 @@
-import { UrgentTopBanner } from './components/UrgentTopBanner';
-import { HeroSection } from './components/HeroSection';
-import { ProblemSection } from './components/ProblemSection';
-import { IntroducingSection } from './components/IntroducingSection';
-import { FrameworkSection } from './components/FrameworkSection';
-import { WhatYouGetSection } from './components/WhatYouGetSection';
-import { SessionInclusionsSection } from './components/SessionInclusionsSection';
-import { CoachesSection } from './components/CoachesSection';
-import { TicketSection } from './components/TicketSection';
-import { FaqSection } from './components/FaqSection';
+import React, { useCallback, useState } from 'react';
+import { ClosedHeroSection } from './components/ClosedHeroSection';
+import { GratitudeSection } from './components/GratitudeSection';
+import { StatusGuidanceSection } from './components/StatusGuidanceSection';
+import { ClosedFaqSection } from './components/ClosedFaqSection';
 import { SupportSection } from './components/SupportSection';
-import { MobileStickyCta } from './components/MobileStickyCta';
-import { ApplicationToastPopup } from './components/ApplicationToastPopup';
-import { useApplicationCountdown } from './hooks/useApplicationCountdown';
+import { ClosedNoticeModal } from './components/ClosedNoticeModal';
 
 export default function App() {
-  const countdown = useApplicationCountdown();
+  const [isClosedModalOpen, setIsClosedModalOpen] = useState(false);
+  const [hasAttemptedApply, setHasAttemptedApply] = useState(false);
+
+  const handleApplicationLinkClick = useCallback((event?: React.MouseEvent) => {
+    event?.preventDefault();
+    setHasAttemptedApply(true);
+    setIsClosedModalOpen(true);
+  }, []);
+
+  const handleCloseModal = useCallback(() => {
+    setIsClosedModalOpen(false);
+  }, []);
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#14060A] text-[#FFF7F2]">
-      <UrgentTopBanner countdown={countdown} />
-      <main className="pb-20 md:pb-0">
-        <HeroSection countdown={countdown} />
-        <ProblemSection countdown={countdown} />
-        <IntroducingSection />
-        <FrameworkSection />
-        <WhatYouGetSection countdown={countdown} />
-        <SessionInclusionsSection />
-        <CoachesSection />
-        <TicketSection countdown={countdown} />
-        <FaqSection />
+    <div className="min-h-screen overflow-x-clip bg-[#071426] text-[#FEF5EB]">
+      <main>
+        <ClosedHeroSection
+          onApplicationClick={handleApplicationLinkClick}
+          hasAttemptedApply={hasAttemptedApply}
+        />
+        <GratitudeSection onApplicationClick={handleApplicationLinkClick} />
+        <StatusGuidanceSection onApplicationClick={handleApplicationLinkClick} />
+        <ClosedFaqSection />
         <SupportSection />
       </main>
-      <ApplicationToastPopup />
-      <MobileStickyCta countdown={countdown} />
+      <ClosedNoticeModal isOpen={isClosedModalOpen} onClose={handleCloseModal} />
     </div>
   );
 }
